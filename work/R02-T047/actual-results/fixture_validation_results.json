@@ -1,0 +1,136 @@
+[
+  {
+    "file": "01_valid_table.md",
+    "description": "Valid Markdown table with H3 heading and 3 assigned entries",
+    "passed": true,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [],
+    "matches_expected": true
+  },
+  {
+    "file": "02_malformed_row.md",
+    "description": "Malformed table row missing closing pipe",
+    "passed": false,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 2,
+    "errors": [
+      "(L0004) Row must end with '|'"
+    ],
+    "matches_expected": true
+  },
+  {
+    "file": "03_wrong_column_count.md",
+    "description": "Row with only 4 columns instead of 5",
+    "passed": false,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 2,
+    "valid_selected_entries": 2,
+    "errors": [
+      "Assigned API entry '5DollarFootball' was not found in the 'Sports & Fitness' table",
+      "(L0004) Row has 4 columns, expected exactly 5"
+    ],
+    "matches_expected": true
+  },
+  {
+    "file": "04_invalid_markdown_link.md",
+    "description": "Invalid link syntax (plain text without [Title](URL))",
+    "passed": false,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 2,
+    "valid_selected_entries": 2,
+    "errors": [
+      "Assigned API entry '5DollarFootball' was not found in the 'Sports & Fitness' table",
+      "(L0004) Invalid Markdown link syntax for entry title: '5DollarFootball'. Expected format '[Title](URL)'"
+    ],
+    "matches_expected": true
+  },
+  {
+    "file": "05_valid_markdown_links.md",
+    "description": "Valid Markdown links with query params, fragments and encodings",
+    "passed": true,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [],
+    "matches_expected": true
+  },
+  {
+    "file": "06_unicode_text.md",
+    "description": "Non-English Unicode text (Portuguese, German) preserved",
+    "passed": true,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 5,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [],
+    "matches_expected": true
+  },
+  {
+    "file": "07_incorrect_heading_hierarchy.md",
+    "description": "Incorrect heading hierarchy (## instead of ###)",
+    "passed": false,
+    "heading_valid": false,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [
+      "(L0001) Heading hierarchy violation: category must use H3 ('###'), found '##' (2 hashes)"
+    ],
+    "matches_expected": true
+  },
+  {
+    "file": "08_correct_alphabetical_ordering.md",
+    "description": "Correct alphabetical ordering (5DollarFootball, AcesAPI, API-FOOTBALL, Ball Ranks)",
+    "passed": true,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 4,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [],
+    "matches_expected": true
+  },
+  {
+    "file": "09_incorrect_alphabetical_ordering.md",
+    "description": "Alphabetical ordering violation (API-FOOTBALL before 5DollarFootball)",
+    "passed": false,
+    "heading_valid": true,
+    "ordering_valid": false,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "errors": [
+      "(L0005) Alphabetical ordering violation: '5DollarFootball' should not appear after 'API-FOOTBALL' (line 4)"
+    ],
+    "matches_expected": true
+  },
+  {
+    "file": "10_description_too_long.md",
+    "description": "Description exceeding 100 characters limit",
+    "passed": false,
+    "heading_valid": true,
+    "ordering_valid": true,
+    "total_entries": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 2,
+    "errors": [
+      "(L0004) Description length (148) exceeds limit of 100 characters"
+    ],
+    "matches_expected": true
+  }
+]

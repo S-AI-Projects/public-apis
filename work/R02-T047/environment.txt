@@ -1,0 +1,6 @@
+Task: R02-T047
+Checker: tools/course_checks/r02-t047.py
+Python Version: 3.9.6 (CPython)
+Platform: macOS-27.2.1-arm64-arm-64bit
+Machine: arm64
+Execution Mode: Offline (Standard Library Only)
