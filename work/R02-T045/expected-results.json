@@ -1,0 +1,120 @@
+{
+  "fixture_01_valid_music": {
+    "id": "fixture_01_valid_music",
+    "file": "01_valid_music.md",
+    "description": "Valid Music table containing the 3 assigned entries (7digital, AI Mastering, Audiomack)",
+    "expected_pass": true,
+    "expected_errors_count": 0,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 3,
+    "expected_key_errors": []
+  },
+  "fixture_02_malformed_table": {
+    "id": "fixture_02_malformed_table",
+    "file": "02_malformed_table.md",
+    "description": "Malformed table row with unclosed pipe delimiter",
+    "expected_pass": false,
+    "expected_errors_count": 1,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 2,
+    "expected_key_errors": [
+      "Row must end with '|'"
+    ]
+  },
+  "fixture_03_missing_column": {
+    "id": "fixture_03_missing_column",
+    "file": "03_missing_column.md",
+    "description": "Table rows missing required columns (4 columns provided instead of 5)",
+    "expected_pass": false,
+    "expected_errors_count": 3,
+    "expected_selected_found": 0,
+    "expected_valid_selected": 0,
+    "expected_key_errors": [
+      "must have exactly 5 columns"
+    ]
+  },
+  "fixture_04_invalid_auth": {
+    "id": "fixture_04_invalid_auth",
+    "file": "04_invalid_auth.md",
+    "description": "Invalid authentication option (BearerToken) and missing backticks (apiKey)",
+    "expected_pass": false,
+    "expected_errors_count": 3,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 0,
+    "expected_key_errors": [
+      "Invalid Auth option",
+      "is not enclosed in `backticks`"
+    ]
+  },
+  "fixture_05_invalid_https_cors": {
+    "id": "fixture_05_invalid_https_cors",
+    "file": "05_invalid_https_cors.md",
+    "description": "Invalid HTTPS (Maybe, Valid) and CORS (True, Disallowed) values",
+    "expected_pass": false,
+    "expected_errors_count": 4,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 0,
+    "expected_key_errors": [
+      "Invalid HTTPS option",
+      "Invalid CORS option"
+    ]
+  },
+  "fixture_06_duplicate_entry": {
+    "id": "fixture_06_duplicate_entry",
+    "file": "06_duplicate_entry.md",
+    "description": "Duplicate selected entry (7digital defined twice)",
+    "expected_pass": false,
+    "expected_errors_count": 1,
+    "expected_selected_found": 4,
+    "expected_valid_selected": 3,
+    "expected_key_errors": [
+      "Duplicate selected entry '7digital'"
+    ]
+  },
+  "fixture_07_invalid_url": {
+    "id": "fixture_07_invalid_url",
+    "file": "07_invalid_url.md",
+    "description": "Invalid URLs: HTTP used when HTTPS is marked Yes, ftp:// scheme, unencoded whitespace",
+    "expected_pass": false,
+    "expected_errors_count": 3,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 0,
+    "expected_key_errors": [
+      "uses 'http://' scheme while HTTPS is marked 'Yes'",
+      "Invalid URL scheme",
+      "unencoded whitespace"
+    ]
+  },
+  "fixture_08_unusual_url": {
+    "id": "fixture_08_unusual_url",
+    "file": "08_unusual_url.md",
+    "description": "Valid unusual URL characters: query parameters, ampersands, fragments, %-encodings, parentheses, trailing slashes",
+    "expected_pass": true,
+    "expected_errors_count": 0,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 3,
+    "expected_key_errors": []
+  },
+  "fixture_09_empty_or_missing_category": {
+    "id": "fixture_09_empty_or_missing_category",
+    "file": "09_empty_or_missing_category.md",
+    "description": "Document missing the Music category header",
+    "expected_pass": false,
+    "expected_errors_count": 1,
+    "expected_selected_found": 0,
+    "expected_valid_selected": 0,
+    "expected_key_errors": [
+      "Category 'Music' not found"
+    ]
+  },
+  "live_readme_music": {
+    "id": "live_readme_music",
+    "file": "README.md",
+    "description": "Actual repository README.md Music category table",
+    "expected_pass": true,
+    "expected_errors_count": 0,
+    "expected_selected_found": 3,
+    "expected_valid_selected": 3,
+    "expected_key_errors": []
+  }
+}

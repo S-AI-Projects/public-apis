@@ -1,0 +1,165 @@
+{
+  "fixture_01_valid_music": {
+    "id": "fixture_01_valid_music",
+    "file": "01_valid_music.md",
+    "passed": true,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "error_count": 0,
+    "global_errors": [],
+    "entry_errors": {}
+  },
+  "fixture_02_malformed_table": {
+    "id": "fixture_02_malformed_table",
+    "file": "02_malformed_table.md",
+    "passed": false,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 2,
+    "error_count": 1,
+    "global_errors": [],
+    "entry_errors": {
+      "7digital": [
+        "(L0004) Row must end with '|'"
+      ]
+    }
+  },
+  "fixture_03_missing_column": {
+    "id": "fixture_03_missing_column",
+    "file": "03_missing_column.md",
+    "passed": false,
+    "total_entries_found": 3,
+    "selected_entries_found": 0,
+    "valid_selected_entries": 0,
+    "error_count": 6,
+    "global_errors": [
+      "Required API '7digital' was not found in the 'Music' category table",
+      "Required API 'AI Mastering' was not found in the 'Music' category table",
+      "Required API 'Audiomack' was not found in the 'Music' category table"
+    ],
+    "entry_errors": {
+      "row_4": [
+        "(L0004) Entry must have exactly 5 columns (found 4 columns)"
+      ],
+      "row_5": [
+        "(L0005) Entry must have exactly 5 columns (found 4 columns)"
+      ],
+      "row_6": [
+        "(L0006) Entry must have exactly 5 columns (found 4 columns)"
+      ]
+    }
+  },
+  "fixture_04_invalid_auth": {
+    "id": "fixture_04_invalid_auth",
+    "file": "04_invalid_auth.md",
+    "passed": false,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 0,
+    "error_count": 3,
+    "global_errors": [],
+    "entry_errors": {
+      "7digital": [
+        "(L0004) Invalid Auth option 'BearerToken'. Accepted: OAuth, apiKey, X-Mashape-Key, No, User-Agent"
+      ],
+      "AI Mastering": [
+        "(L0005) Auth value 'apiKey' is not enclosed in `backticks`"
+      ],
+      "Audiomack": [
+        "(L0006) Invalid Auth option 'Oauth'. Accepted: OAuth, apiKey, X-Mashape-Key, No, User-Agent"
+      ]
+    }
+  },
+  "fixture_05_invalid_https_cors": {
+    "id": "fixture_05_invalid_https_cors",
+    "file": "05_invalid_https_cors.md",
+    "passed": false,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 0,
+    "error_count": 4,
+    "global_errors": [],
+    "entry_errors": {
+      "7digital": [
+        "(L0004) Invalid HTTPS option 'Maybe'. Accepted: Yes, No"
+      ],
+      "AI Mastering": [
+        "(L0005) Invalid CORS option 'True'. Accepted: Yes, No, Unknown"
+      ],
+      "Audiomack": [
+        "(L0006) Invalid HTTPS option 'Valid'. Accepted: Yes, No",
+        "(L0006) Invalid CORS option 'Disallowed'. Accepted: Yes, No, Unknown"
+      ]
+    }
+  },
+  "fixture_06_duplicate_entry": {
+    "id": "fixture_06_duplicate_entry",
+    "file": "06_duplicate_entry.md",
+    "passed": false,
+    "total_entries_found": 4,
+    "selected_entries_found": 4,
+    "valid_selected_entries": 4,
+    "error_count": 1,
+    "global_errors": [
+      "(L0007) Duplicate selected entry '7digital' (previously defined on line 4)"
+    ],
+    "entry_errors": {}
+  },
+  "fixture_07_invalid_url": {
+    "id": "fixture_07_invalid_url",
+    "file": "07_invalid_url.md",
+    "passed": false,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 0,
+    "error_count": 3,
+    "global_errors": [],
+    "entry_errors": {
+      "7digital": [
+        "(L0004) URL 'http://docs.7digital.com/reference' uses 'http://' scheme while HTTPS is marked 'Yes'"
+      ],
+      "AI Mastering": [
+        "(L0005) Invalid URL scheme 'ftp://' in 'ftp://aimastering.com/api_docs/'; only 'http' and 'https' are allowed"
+      ],
+      "Audiomack": [
+        "(L0006) URL 'https://www.audiomack.com/data api/docs' contains unencoded whitespace; spaces must be percent-encoded (%20)"
+      ]
+    }
+  },
+  "fixture_08_unusual_url": {
+    "id": "fixture_08_unusual_url",
+    "file": "08_unusual_url.md",
+    "passed": true,
+    "total_entries_found": 3,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "error_count": 0,
+    "global_errors": [],
+    "entry_errors": {}
+  },
+  "fixture_09_empty_or_missing_category": {
+    "id": "fixture_09_empty_or_missing_category",
+    "file": "09_empty_or_missing_category.md",
+    "passed": false,
+    "total_entries_found": 0,
+    "selected_entries_found": 0,
+    "valid_selected_entries": 0,
+    "error_count": 1,
+    "global_errors": [
+      "Category 'Music' not found in markdown content"
+    ],
+    "entry_errors": {}
+  },
+  "live_readme_music": {
+    "id": "live_readme_music",
+    "file": "README.md",
+    "passed": true,
+    "total_entries_found": 40,
+    "selected_entries_found": 3,
+    "valid_selected_entries": 3,
+    "error_count": 0,
+    "global_errors": [],
+    "entry_errors": {}
+  }
+}
