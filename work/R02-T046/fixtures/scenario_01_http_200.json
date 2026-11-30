@@ -1,0 +1,13 @@
+{
+  "id": "scenario_01_http_200",
+  "description": "HTTP 200 OK via HEAD request",
+  "url": "https://api.mock-provider.org/chinese-web",
+  "simulated_head_status": 200,
+  "simulated_head_error": null,
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "SUCCESS",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (active)"
+}

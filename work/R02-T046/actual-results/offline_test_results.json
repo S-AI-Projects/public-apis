@@ -1,0 +1,92 @@
+[
+  {
+    "scenario_id": "scenario_01_http_200",
+    "classification": "SUCCESS",
+    "status_code": 200,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 200 OK via HEAD",
+    "action": "KEEP (active)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_02_http_403",
+    "classification": "FORBIDDEN",
+    "status_code": 403,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 403 Forbidden (access restricted or WAF/anti-bot challenge; resource exists)",
+    "action": "KEEP (do not remove for 403; access requirement/WAF)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_03_http_404",
+    "classification": "MISSING_RESOURCE",
+    "status_code": 404,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 404 Not Found (missing resource)",
+    "action": "MANUAL_REVIEW (verify manually before proposing catalogue removal)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_04_http_429",
+    "classification": "RATE_LIMITED",
+    "status_code": 429,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 429 Too Many Requests (rate limited; resource exists)",
+    "action": "KEEP (do not remove for 429; transient rate limit)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_05_head_405_get_200",
+    "classification": "SUCCESS_GET_FALLBACK",
+    "status_code": 200,
+    "method_used": "GET",
+    "fallback_used": true,
+    "detail": "HTTP 200 via GET fallback (HEAD returned 405/501)",
+    "action": "KEEP (active, responds to GET)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_06_timeout",
+    "classification": "TIMEOUT",
+    "status_code": null,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "Request timed out: Timed out",
+    "action": "KEEP (transient timeout; never remove on single timeout)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_07_dns_failure",
+    "classification": "DNS_FAILURE",
+    "status_code": null,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "DNS resolution failure: [Errno -2] DNS fail",
+    "action": "KEEP (transient DNS issue; never remove on single DNS failure)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_08_other_http_error",
+    "classification": "OTHER_HTTP_ERROR",
+    "status_code": 500,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 500 Error",
+    "action": "KEEP (transient server/HTTP error; do not remove)",
+    "matches_expected": true
+  },
+  {
+    "scenario_id": "scenario_09_network_error",
+    "classification": "NETWORK_ERROR",
+    "status_code": null,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "Transport/Network error (ConnectionRefusedError): Refused",
+    "action": "KEEP (network error; verify manually)",
+    "matches_expected": true
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "scenario_06_timeout",
+  "description": "Request timeout (socket timeout / connection timeout)",
+  "url": "https://api.mock-provider.org/timeout-endpoint",
+  "simulated_head_status": 0,
+  "simulated_head_error": "TimeoutError: The read operation timed out",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "TIMEOUT",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (transient timeout; never remove on single timeout)"
+}

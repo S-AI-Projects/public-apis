@@ -1,0 +1,13 @@
+{
+  "id": "scenario_05_head_405_get_200",
+  "description": "HEAD 405 Method Not Allowed followed by GET 200 fallback",
+  "url": "https://ctext.org/tools/api",
+  "simulated_head_status": 405,
+  "simulated_head_error": "HTTPError: 405 Method Not Allowed",
+  "simulated_get_status": 200,
+  "simulated_get_error": null,
+  "expected_classification": "SUCCESS_GET_FALLBACK",
+  "expected_method": "GET",
+  "expected_fallback": true,
+  "expected_action": "KEEP (active, responds to GET)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scenario_09_network_error",
+  "description": "Network connection refused",
+  "url": "https://api.mock-provider.org/refused",
+  "simulated_head_status": 0,
+  "simulated_head_error": "ConnectionRefusedError: [Errno 61] Connection refused",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "NETWORK_ERROR",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (network error; verify manually)"
+}
