@@ -1,0 +1,8 @@
+Task: R02-T045
+Checker: tools/course_checks/r02-t045.py
+Checker Version: 1.0.0
+Python Version: 3.9.6 (CPython)
+Platform: macOS-27.2.1-arm64-arm-64bit
+Machine: arm64
+Processor: arm
+Execution Mode: Offline (Standard Library Only, Network Disabled in Self-Test)
