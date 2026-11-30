@@ -1,0 +1,35 @@
+[
+  {
+    "api_name": "Chinese Character Web",
+    "url": "http://ccdb.hemiola.com/",
+    "line_number": 1017,
+    "classification": "SUCCESS",
+    "status_code": 200,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 200 OK via HEAD",
+    "action_recommendation": "KEEP (active)"
+  },
+  {
+    "api_name": "Chinese Text Project",
+    "url": "https://ctext.org/tools/api",
+    "line_number": 1018,
+    "classification": "SUCCESS",
+    "status_code": 200,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 200 OK via HEAD",
+    "action_recommendation": "KEEP (active)"
+  },
+  {
+    "api_name": "Collins",
+    "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+    "line_number": 1019,
+    "classification": "FORBIDDEN",
+    "status_code": 403,
+    "method_used": "HEAD",
+    "fallback_used": false,
+    "detail": "HTTP 403 Forbidden (access restricted or WAF/anti-bot challenge; resource exists)",
+    "action_recommendation": "KEEP (do not remove for 403; access requirement/WAF)"
+  }
+]

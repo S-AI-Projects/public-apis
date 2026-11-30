@@ -1,0 +1,13 @@
+{
+  "id": "scenario_08_other_http_error",
+  "description": "HTTP 500 Internal Server Error",
+  "url": "https://api.mock-provider.org/server-error",
+  "simulated_head_status": 500,
+  "simulated_head_error": "HTTPError: 500 Internal Server Error",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "OTHER_HTTP_ERROR",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (transient server/HTTP error; do not remove)"
+}

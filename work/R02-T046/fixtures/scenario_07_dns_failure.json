@@ -1,0 +1,13 @@
+{
+  "id": "scenario_07_dns_failure",
+  "description": "DNS resolution failure (hostname not found)",
+  "url": "https://doesnotexist.invalid-domain-name.org",
+  "simulated_head_status": 0,
+  "simulated_head_error": "socket.gaierror: [Errno -2] Name or service not known",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "DNS_FAILURE",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (transient DNS issue; never remove on single DNS failure)"
+}

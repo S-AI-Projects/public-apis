@@ -1,0 +1,142 @@
+{
+  "task_id": "R02-T046",
+  "scenarios": [
+    {
+      "id": "scenario_01_http_200",
+      "description": "HTTP 200 OK via HEAD request",
+      "url": "https://api.mock-provider.org/chinese-web",
+      "simulated_head_status": 200,
+      "simulated_head_error": null,
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "SUCCESS",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (active)"
+    },
+    {
+      "id": "scenario_02_http_403",
+      "description": "HTTP 403 Forbidden (e.g. Cloudflare / WAF challenge)",
+      "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+      "simulated_head_status": 403,
+      "simulated_head_error": "HTTPError: 403 Forbidden",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "FORBIDDEN",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (do not remove for 403; access requirement/WAF)"
+    },
+    {
+      "id": "scenario_03_http_404",
+      "description": "HTTP 404 Not Found (confirmed missing resource)",
+      "url": "https://api.mock-provider.org/missing-doc",
+      "simulated_head_status": 404,
+      "simulated_head_error": "HTTPError: 404 Not Found",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "MISSING_RESOURCE",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "MANUAL_REVIEW (verify manually before proposing catalogue removal)"
+    },
+    {
+      "id": "scenario_04_http_429",
+      "description": "HTTP 429 Too Many Requests (rate limiting)",
+      "url": "https://api.mock-provider.org/rate-limited",
+      "simulated_head_status": 429,
+      "simulated_head_error": "HTTPError: 429 Too Many Requests",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "RATE_LIMITED",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (do not remove for 429; transient rate limit)"
+    },
+    {
+      "id": "scenario_05_head_405_get_200",
+      "description": "HEAD 405 Method Not Allowed followed by GET 200 fallback",
+      "url": "https://ctext.org/tools/api",
+      "simulated_head_status": 405,
+      "simulated_head_error": "HTTPError: 405 Method Not Allowed",
+      "simulated_get_status": 200,
+      "simulated_get_error": null,
+      "expected_classification": "SUCCESS_GET_FALLBACK",
+      "expected_method": "GET",
+      "expected_fallback": true,
+      "expected_action": "KEEP (active, responds to GET)"
+    },
+    {
+      "id": "scenario_06_timeout",
+      "description": "Request timeout (socket timeout / connection timeout)",
+      "url": "https://api.mock-provider.org/timeout-endpoint",
+      "simulated_head_status": 0,
+      "simulated_head_error": "TimeoutError: The read operation timed out",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "TIMEOUT",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (transient timeout; never remove on single timeout)"
+    },
+    {
+      "id": "scenario_07_dns_failure",
+      "description": "DNS resolution failure (hostname not found)",
+      "url": "https://doesnotexist.invalid-domain-name.org",
+      "simulated_head_status": 0,
+      "simulated_head_error": "socket.gaierror: [Errno -2] Name or service not known",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "DNS_FAILURE",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (transient DNS issue; never remove on single DNS failure)"
+    },
+    {
+      "id": "scenario_08_other_http_error",
+      "description": "HTTP 500 Internal Server Error",
+      "url": "https://api.mock-provider.org/server-error",
+      "simulated_head_status": 500,
+      "simulated_head_error": "HTTPError: 500 Internal Server Error",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "OTHER_HTTP_ERROR",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (transient server/HTTP error; do not remove)"
+    },
+    {
+      "id": "scenario_09_network_error",
+      "description": "Network connection refused",
+      "url": "https://api.mock-provider.org/refused",
+      "simulated_head_status": 0,
+      "simulated_head_error": "ConnectionRefusedError: [Errno 61] Connection refused",
+      "simulated_get_status": null,
+      "simulated_get_error": null,
+      "expected_classification": "NETWORK_ERROR",
+      "expected_method": "HEAD",
+      "expected_fallback": false,
+      "expected_action": "KEEP (network error; verify manually)"
+    }
+  ],
+  "assigned_entries": {
+    "Chinese Character Web": {
+      "url": "http://ccdb.hemiola.com/",
+      "expected_live_classification": "SUCCESS",
+      "expected_status": 200,
+      "expected_action": "KEEP (active)"
+    },
+    "Chinese Text Project": {
+      "url": "https://ctext.org/tools/api",
+      "expected_live_classification": "SUCCESS",
+      "expected_status": 200,
+      "expected_action": "KEEP (active)"
+    },
+    "Collins": {
+      "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+      "expected_live_classification": "FORBIDDEN",
+      "expected_status": 403,
+      "expected_action": "KEEP (do not remove for 403; access requirement/WAF)"
+    }
+  }
+}

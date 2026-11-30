@@ -1,0 +1,13 @@
+{
+  "id": "scenario_03_http_404",
+  "description": "HTTP 404 Not Found (confirmed missing resource)",
+  "url": "https://api.mock-provider.org/missing-doc",
+  "simulated_head_status": 404,
+  "simulated_head_error": "HTTPError: 404 Not Found",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "MISSING_RESOURCE",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "MANUAL_REVIEW (verify manually before proposing catalogue removal)"
+}

@@ -1,0 +1,13 @@
+{
+  "id": "scenario_04_http_429",
+  "description": "HTTP 429 Too Many Requests (rate limiting)",
+  "url": "https://api.mock-provider.org/rate-limited",
+  "simulated_head_status": 429,
+  "simulated_head_error": "HTTPError: 429 Too Many Requests",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "RATE_LIMITED",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (do not remove for 429; transient rate limit)"
+}

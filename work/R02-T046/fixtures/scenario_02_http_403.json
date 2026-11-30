@@ -1,0 +1,13 @@
+{
+  "id": "scenario_02_http_403",
+  "description": "HTTP 403 Forbidden (e.g. Cloudflare / WAF challenge)",
+  "url": "https://api.collinsdictionary.com/api/v1/documentation/html/",
+  "simulated_head_status": 403,
+  "simulated_head_error": "HTTPError: 403 Forbidden",
+  "simulated_get_status": null,
+  "simulated_get_error": null,
+  "expected_classification": "FORBIDDEN",
+  "expected_method": "HEAD",
+  "expected_fallback": false,
+  "expected_action": "KEEP (do not remove for 403; access requirement/WAF)"
+}
