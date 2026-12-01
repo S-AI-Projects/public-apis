@@ -1,0 +1,58 @@
+{
+  "task_id": "R02-T049",
+  "category": "Entertainment",
+  "fixtures": {
+    "01_valid_entertainment.md": {
+      "entries_checked": 3,
+      "passed_count": 2,
+      "failed_count": 0,
+      "unverified_count": 1,
+      "line_numbers": [4, 5, 6],
+      "chucknorris_cors_before": "Unknown",
+      "chucknorris_cors_after": "Yes"
+    },
+    "02_invalid_url_and_scheme.md": {
+      "entries_checked": 3,
+      "failed_count": 2,
+      "expected_error_substrings": ["Invalid URL"]
+    },
+    "03_malformed_table_row.md": {
+      "entries_checked": 4,
+      "failed_count": 3,
+      "notes": "Flags 2-column malformed row on line 5, unlinked API column on line 6, and missing Bucketlist target."
+    },
+    "04_invalid_auth_https_cors.md": {
+      "entries_checked": 3,
+      "failed_count": 3,
+      "expected_error_substrings": [
+        "Invalid Auth value",
+        "Invalid HTTPS value",
+        "Invalid CORS value",
+        "HTTPS is 'Yes' but URL uses 'http://'"
+      ]
+    },
+    "05_description_violations.md": {
+      "entries_checked": 3,
+      "failed_count": 2,
+      "expected_error_substrings": [
+        "exceeds 100 chars",
+        "must not end with a period"
+      ]
+    },
+    "06_missing_target_entries.md": {
+      "entries_checked": 2,
+      "failed_count": 1,
+      "missing_targets": ["chucknorris.io"]
+    },
+    "07_duplicate_target_entry.md": {
+      "entries_checked": 4,
+      "failed_count": 1,
+      "expected_error_substrings": ["Duplicate selected entry 'Anycrap'"]
+    },
+    "08_wrong_or_missing_category.md": {
+      "entries_checked": 0,
+      "failed_count": 1,
+      "section_line": null
+    }
+  }
+}

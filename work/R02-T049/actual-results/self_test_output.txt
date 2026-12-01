@@ -1,0 +1,15 @@
+test_01_valid_entertainment_and_before_after (__main__.R02T049SelfTest) ... ok
+test_02_invalid_url_and_scheme (__main__.R02T049SelfTest) ... ok
+test_03_malformed_table_row (__main__.R02T049SelfTest) ... ok
+test_04_invalid_auth_https_cors (__main__.R02T049SelfTest) ... ok
+test_05_description_violations (__main__.R02T049SelfTest) ... ok
+test_06_missing_target_entry (__main__.R02T049SelfTest) ... ok
+test_07_duplicate_target_entry (__main__.R02T049SelfTest) ... ok
+test_08_wrong_or_missing_category (__main__.R02T049SelfTest) ... ok
+test_09_deterministic_output (__main__.R02T049SelfTest) ... ok
+test_10_live_probe_waf_403_retained_as_unverified (__main__.R02T049SelfTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.002s
+
+OK

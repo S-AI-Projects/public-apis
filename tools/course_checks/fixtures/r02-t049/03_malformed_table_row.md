@@ -1,0 +1,7 @@
+### Entertainment
+API | Description | Auth | HTTPS | CORS |
+|:---|:---|:---|:---|:---|
+| [Anycrap](https://anycrap.shop/developers) | 35,000+ absurdist AI-generated product concepts with names, descriptions, and images | `apiKey` | Yes | Yes |
+| BrokenRow | Missing columns |
+| Bucketlist Dream of the Day https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag | Missing brackets link syntax | No | Yes | Yes |
+| [chucknorris.io](https://api.chucknorris.io) | JSON API for hand curated Chuck Norris jokes | No | Yes | Unknown |
