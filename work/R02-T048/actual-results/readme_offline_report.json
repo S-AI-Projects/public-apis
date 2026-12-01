@@ -1,0 +1,149 @@
+{
+  "task_id": "R02-T048",
+  "category": "Authentication & Authorization",
+  "source_path": "README.md",
+  "section_line": 340,
+  "header_line": 341,
+  "total_target_entries": 3,
+  "passed_count": 3,
+  "failed_count": 0,
+  "unverified_count": 0,
+  "missing_targets": [],
+  "entries": [
+    {
+      "line_number": 343,
+      "api_name": "Auth0",
+      "url": "https://auth0.com",
+      "description": "Easy to implement, adaptable authentication and authorization platform",
+      "auth_column": "`apiKey`",
+      "https_column": "Yes",
+      "cors_column": "Yes",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "errors": [],
+      "warnings": [],
+      "access_requirements": {
+        "api_name": "Auth0",
+        "documented_url": "https://auth0.com",
+        "expected_auth": "apiKey",
+        "expected_https": "Yes",
+        "expected_cors": "Yes",
+        "authentication_type": "API key / Client credentials / OAuth 2.0 Bearer Token",
+        "authentication_mechanism": "Calls to Management API require an OAuth 2.0 Bearer access token obtained using application Client ID and Client Secret (`apiKey`/client credentials); Authentication API handles end-user login via OAuth 2.0 / OIDC / SAML.",
+        "registration_requirement": "REQUIRED",
+        "registration_detail": "Developer/organization account and Auth0 tenant registration required via auth0.com before obtaining a domain, Client ID, Client Secret, or Management API token.",
+        "payment_model": "FREEMIUM_WITH_PAID_TIERS",
+        "free_tier_or_trial": "Free forever developer plan up to 25,000 Monthly Active Users (MAUs), plus 22-day trial; custom domain on Free plan requires credit card verification.",
+        "paid_plans_and_limits": "Paid B2C/B2B plans (Essentials, Professional, Enterprise) required beyond 25,000 MAUs or for advanced MFA, extended log streaming, higher rate limits, and advanced RBAC.",
+        "free_registration_equals_unrestricted_usage": false,
+        "environment_requirements": [
+          "Provisioned Auth0 cloud tenant domain (https://{yourDomain}/)",
+          "Registered Application Client ID / Client Secret and allowed callback/CORS origins",
+          "Optional custom domain DNS verification (requires credit card verification on Free tier)",
+          "HTTPS required for production callbacks and API traffic"
+        ],
+        "authorization_model": "RBAC_SCOPES_PERMISSIONS",
+        "authorization_distinct_from_auth": "Authentication verifies user or client identity (OIDC/OAuth 2.0 login); Authorization is configured separately via API Permissions, Roles (RBAC), OAuth Scopes (e.g. openid, profile, email, custom API scopes), Client Grants, and Actions.",
+        "official_citations": [
+          "https://auth0.com",
+          "https://auth0.com/pricing",
+          "https://auth0.com/docs/api",
+          "https://auth0.com/docs/manage-users/access-control/rbac"
+        ],
+        "verification_status": "VERIFIED",
+        "credential_saved": false
+      },
+      "live_probe": null
+    },
+    {
+      "line_number": 345,
+      "api_name": "GetOTP",
+      "url": "https://otp.dev/en/docs/",
+      "description": "Implement OTP flow quickly",
+      "auth_column": "`apiKey`",
+      "https_column": "Yes",
+      "cors_column": "No",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "errors": [],
+      "warnings": [],
+      "access_requirements": {
+        "api_name": "GetOTP",
+        "documented_url": "https://otp.dev/en/docs/",
+        "expected_auth": "apiKey",
+        "expected_https": "Yes",
+        "expected_cors": "No",
+        "authentication_type": "API key (Custom HTTP Header)",
+        "authentication_mechanism": "Server-side REST requests to https://api.otp.dev/v1 require a secret account API key passed in the custom HTTP header `X-OTP-Key: {YOUR_API_KEY}`.",
+        "registration_requirement": "REQUIRED",
+        "registration_detail": "Account signup at https://dashboard.otp.dev/signup/ is required to generate an X-OTP-Key, configure sender channels, and create message templates.",
+        "payment_model": "FREE_TRIAL_PLUS_PAY_PER_USE",
+        "free_tier_or_trial": "30-day free trial with a starting test balance (no credit card required to start); no perpetual unlimited free production tier.",
+        "paid_plans_and_limits": "Pay-per-use billing per verification sent depending on channel and destination country (e.g., Email/FlashCall from $0.005, SMS from $0.007; custom SMS sender ID registration may carry country-specific fees).",
+        "free_registration_equals_unrestricted_usage": false,
+        "environment_requirements": [
+          "HTTPS REST calls to https://api.otp.dev/v1 with Accept/Content-Type application/json",
+          "Approved verification template containing `{code}` placeholder and registered sender ID",
+          "Channel configuration (SMS, WhatsApp, Telegram, Viber, Voice, or Email) and E.164 phone format",
+          "Server-side execution recommended (CORS marked No; protects secret X-OTP-Key)"
+        ],
+        "authorization_model": "ACCOUNT_SCOPED_API_KEY",
+        "authorization_distinct_from_auth": "The X-OTP-Key authenticates the calling developer account to send/verify OTPs and manage account templates/webhooks; GetOTP does not provide end-user RBAC roles or fine-grained OAuth scopes—role authorization remains in the caller's app.",
+        "official_citations": [
+          "https://otp.dev/en/docs/",
+          "https://otp.dev/en/docs/sms-otp/",
+          "https://otp.dev/en/pricing/"
+        ],
+        "verification_status": "VERIFIED",
+        "credential_saved": false
+      },
+      "live_probe": null
+    },
+    {
+      "line_number": 346,
+      "api_name": "MojoAuth",
+      "url": "https://mojoauth.com",
+      "description": "Secure and modern passwordless authentication platform",
+      "auth_column": "`apiKey`",
+      "https_column": "Yes",
+      "cors_column": "Yes",
+      "validation_status": "PASS",
+      "verification_status": "VERIFIED",
+      "errors": [],
+      "warnings": [],
+      "access_requirements": {
+        "api_name": "MojoAuth",
+        "documented_url": "https://mojoauth.com",
+        "expected_auth": "apiKey",
+        "expected_https": "Yes",
+        "expected_cors": "Yes",
+        "authentication_type": "API key (x-api-key header) + Signed JWT validation",
+        "authentication_mechanism": "API calls to https://api.mojoauth.com authenticate via the HTTP header `x-api-key: <API_KEY>` (and secret key for server-side operations); authenticated user sessions return signed JWTs verifiable against `/.well-known/jwks.json`.",
+        "registration_requirement": "REQUIRED",
+        "registration_detail": "Developer registration in the MojoAuth Dashboard (https://mojoauth.com) is required to create a project workspace and generate project API credentials.",
+        "payment_model": "FREEMIUM_WITH_PAID_TIERS",
+        "free_tier_or_trial": "Free Launch plan up to 25,000 Monthly Active Users (MAUs) with no credit card required (covers magic links, Email OTP, and social login).",
+        "paid_plans_and_limits": "Business Pro plan starts at $150/month (scaling by MAU tier) to unlock passkeys, SMS/WhatsApp OTP, and advanced MFA; Enterprise offers custom pricing and private cloud.",
+        "free_registration_equals_unrestricted_usage": false,
+        "environment_requirements": [
+          "MojoAuth project workspace with configured redirect URLs and allowed origins (CORS Yes)",
+          "Backend storage of secret credentials (keep API secret out of public browser bundles)",
+          "HTTPS connectivity to https://api.mojoauth.com and JWKS verification support",
+          "Optional official client/server SDKs (Node.js, Python, Go, PHP, React)"
+        ],
+        "authorization_model": "SIGNED_JWT_APP_ENFORCED",
+        "authorization_distinct_from_auth": "Authentication confirms passwordless user identity (OTP, Magic Link, Passkey) and apiKey authorizes the project calling MojoAuth; MojoAuth issues signed JWTs, while application-level resource permissions and roles are enforced by the host backend.",
+        "official_citations": [
+          "https://mojoauth.com",
+          "https://mojoauth.com/pricing/",
+          "https://mojoauth.com/docs/"
+        ],
+        "verification_status": "VERIFIED",
+        "credential_saved": false
+      },
+      "live_probe": null
+    }
+  ],
+  "section_errors": [],
+  "credential_saved": false
+}
