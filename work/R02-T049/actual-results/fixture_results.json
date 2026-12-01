@@ -1,0 +1,322 @@
+{
+  "01_valid_entertainment.md": {
+    "section_line": 1,
+    "entries_checked": 3,
+    "passed_count": 2,
+    "failed_count": 0,
+    "unverified_count": 1,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "UNVERIFIED",
+        "manual_decision": "HOLD_UNVERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "PASS",
+        "manual_decision": "KEEP_VERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 6,
+        "api_name": "chucknorris.io",
+        "validation_status": "PASS",
+        "manual_decision": "RECOMMEND_CORS_UPDATE",
+        "before_cors": "Unknown",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "02_invalid_url_and_scheme.md": {
+    "section_line": 1,
+    "entries_checked": 3,
+    "passed_count": 1,
+    "failed_count": 2,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 4: Invalid URL 'ftp://anycrap.shop/developers' (expected http/https with valid host)."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 5: Invalid URL 'not-a-valid-url' (expected http/https with valid host)."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "chucknorris.io",
+        "validation_status": "PASS",
+        "manual_decision": "RECOMMEND_CORS_UPDATE",
+        "before_cors": "Unknown",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "03_malformed_table_row.md": {
+    "section_line": 1,
+    "entries_checked": 4,
+    "passed_count": 1,
+    "failed_count": 3,
+    "unverified_count": 1,
+    "missing_targets": [
+      "Bucketlist Dream of the Day"
+    ],
+    "section_errors": [
+      "Line 1: Missing target entries in '### Entertainment': ['Bucketlist Dream of the Day']."
+    ],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "UNVERIFIED",
+        "manual_decision": "HOLD_UNVERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "<malformed-row>",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": null,
+        "after_cors": null,
+        "errors": [
+          "Line 5: Malformed table row with 2 columns."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "Bucketlist Dream of the Day https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": null,
+        "after_cors": null,
+        "errors": [
+          "Line 6: Invalid Markdown link 'Bucketlist Dream of the Day https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag'."
+        ]
+      },
+      {
+        "line_number": 7,
+        "api_name": "chucknorris.io",
+        "validation_status": "PASS",
+        "manual_decision": "RECOMMEND_CORS_UPDATE",
+        "before_cors": "Unknown",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "04_invalid_auth_https_cors.md": {
+    "section_line": 1,
+    "entries_checked": 3,
+    "passed_count": 0,
+    "failed_count": 3,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 4: Invalid Auth value 'Bearer'; accepted: ('OAuth', 'apiKey', 'X-Mashape-Key', 'No', 'User-Agent')."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 5: Invalid HTTPS value 'Maybe'; accepted: ('Yes', 'No')."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "chucknorris.io",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Always",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 6: HTTPS is 'Yes' but URL uses 'http://'.",
+          "Line 6: Invalid CORS value 'Always'; accepted: ('Yes', 'No', 'Unknown')."
+        ]
+      }
+    ]
+  },
+  "05_description_violations.md": {
+    "section_line": 1,
+    "entries_checked": 3,
+    "passed_count": 1,
+    "failed_count": 2,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 4: Description length 132 exceeds 100 chars."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 5: Description must not end with a period per CONTRIBUTING.md."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "chucknorris.io",
+        "validation_status": "PASS",
+        "manual_decision": "RECOMMEND_CORS_UPDATE",
+        "before_cors": "Unknown",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "06_missing_target_entries.md": {
+    "section_line": 1,
+    "entries_checked": 2,
+    "passed_count": 1,
+    "failed_count": 1,
+    "unverified_count": 1,
+    "missing_targets": [
+      "chucknorris.io"
+    ],
+    "section_errors": [
+      "Line 1: Missing target entries in '### Entertainment': ['chucknorris.io']."
+    ],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "UNVERIFIED",
+        "manual_decision": "HOLD_UNVERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "PASS",
+        "manual_decision": "KEEP_VERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "07_duplicate_target_entry.md": {
+    "section_line": 1,
+    "entries_checked": 4,
+    "passed_count": 2,
+    "failed_count": 1,
+    "unverified_count": 1,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Anycrap",
+        "validation_status": "UNVERIFIED",
+        "manual_decision": "HOLD_UNVERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "Anycrap",
+        "validation_status": "FAIL",
+        "manual_decision": "REQUIRES_FIX",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": [
+          "Line 5: Duplicate selected entry 'Anycrap' (first seen on line 4)."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "Bucketlist Dream of the Day",
+        "validation_status": "PASS",
+        "manual_decision": "KEEP_VERIFIED",
+        "before_cors": "Yes",
+        "after_cors": "Yes",
+        "errors": []
+      },
+      {
+        "line_number": 7,
+        "api_name": "chucknorris.io",
+        "validation_status": "PASS",
+        "manual_decision": "RECOMMEND_CORS_UPDATE",
+        "before_cors": "Unknown",
+        "after_cors": "Yes",
+        "errors": []
+      }
+    ]
+  },
+  "08_wrong_or_missing_category.md": {
+    "section_line": null,
+    "entries_checked": 0,
+    "passed_count": 0,
+    "failed_count": 1,
+    "unverified_count": 0,
+    "missing_targets": [
+      "Anycrap",
+      "Bucketlist Dream of the Day",
+      "chucknorris.io"
+    ],
+    "section_errors": [
+      "Missing required H3 heading '### Entertainment'."
+    ],
+    "entries": []
+  }
+}

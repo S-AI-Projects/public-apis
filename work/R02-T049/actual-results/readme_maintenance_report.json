@@ -1,0 +1,179 @@
+{
+  "task_id": "R02-T049",
+  "category": "Entertainment",
+  "source_path": "README.md",
+  "section_line": 1170,
+  "header_line": 1171,
+  "entries_checked": 3,
+  "passed_count": 2,
+  "failed_count": 0,
+  "unverified_count": 1,
+  "missing_targets": [],
+  "section_errors": [],
+  "entries": [
+    {
+      "line_number": 1173,
+      "api_name": "Anycrap",
+      "validation_status": "UNVERIFIED",
+      "before_metadata": {
+        "line_number": 1173,
+        "api_name": "Anycrap",
+        "url": "https://anycrap.shop/developers",
+        "description": "35,000+ absurdist AI-generated product concepts with names, descriptions, and images",
+        "auth": "`apiKey`",
+        "https": "Yes",
+        "cors": "Yes"
+      },
+      "after_metadata": {
+        "line_number": 1173,
+        "api_name": "Anycrap",
+        "url": "https://anycrap.shop/developers",
+        "description": "35,000+ absurdist AI-generated product concepts with names, descriptions, and images",
+        "auth": "`apiKey`",
+        "https": "Yes",
+        "cors": "Yes",
+        "changed_fields": []
+      },
+      "observed_facts": {
+        "url_fragment_preserved": false,
+        "url_query_preserved": false,
+        "description_length": 84,
+        "documentation_status": "WAF_CHALLENGE_HTTP_403",
+        "maintenance_status": "UNVERIFIED (gated behind Cloudflare anti-bot challenge)",
+        "documented_restrictions": [
+          "Automated requests to https://anycrap.shop/developers receive HTTP 403 Cloudflare challenge.",
+          "API requires developer key authentication (`apiKey`) per existing listing."
+        ],
+        "verification_notes": [
+          "Documentation URL returned HTTP/2 403 (`Attention Required! | Cloudflare`) to non-browser clients.",
+          "Catalogue formatting complies with CONTRIBUTING.md (86-char description, no period, valid `apiKey` backticks)."
+        ]
+      },
+      "assumptions_avoided": [
+        "Did not assume the API is dead/broken solely from a Cloudflare 403 challenge.",
+        "Did not assume `CORS` or `Auth` changed without readable first-party developer documentation.",
+        "Did not equate website domain TLS presence with unrestricted API access."
+      ],
+      "manual_decision": "HOLD_UNVERIFIED",
+      "recommendations": [
+        "Retain entry unchanged (`apiKey`, HTTPS=Yes, CORS=Yes) until manual browser inspection confirms any change.",
+        "Never remove or overwrite the link based solely on an automated 403 anti-bot response."
+      ],
+      "evidence": [
+        "https://anycrap.shop/developers"
+      ],
+      "errors": [],
+      "live_probes": []
+    },
+    {
+      "line_number": 1174,
+      "api_name": "Bucketlist Dream of the Day",
+      "validation_status": "PASS",
+      "before_metadata": {
+        "line_number": 1174,
+        "api_name": "Bucketlist Dream of the Day",
+        "url": "https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag",
+        "description": "Daily travel and life-experience inspiration with canonical links and images",
+        "auth": "No",
+        "https": "Yes",
+        "cors": "Yes"
+      },
+      "after_metadata": {
+        "line_number": 1174,
+        "api_name": "Bucketlist Dream of the Day",
+        "url": "https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag",
+        "description": "Daily travel and life-experience inspiration with canonical links and images",
+        "auth": "No",
+        "https": "Yes",
+        "cors": "Yes",
+        "changed_fields": []
+      },
+      "observed_facts": {
+        "url_fragment_preserved": true,
+        "url_query_preserved": true,
+        "description_length": 76,
+        "documentation_status": "AVAILABLE_HTTP_200",
+        "maintenance_status": "ACTIVE (daily rotating JSON API + published OpenAPI 3.1.0 spec)",
+        "documented_restrictions": [
+          "Daily selection changes once per day in Europe/Amsterdam time zone.",
+          "Responses include Cache-Control headers (`public, max-age=300, s-maxage=3600`); callers should respect caching."
+        ],
+        "verification_notes": [
+          "Documentation section `#droom-van-de-dag` reachable at HTTP 200 on bucketlist.nl/samenwerken?lang=en.",
+          "OpenAPI 3.1.0 spec (`/brand/droom-van-de-dag.openapi.json`) states `security: []` (no authentication) and CORS enabled.",
+          "JSON API `/api/droom-van-de-dag?scope=nederland&lang=en` returned HTTP 200 `application/json` and `access-control-allow-origin: *`."
+        ]
+      },
+      "assumptions_avoided": [
+        "Did not rely only on the HTML docs page returning 200; directly verified the JSON API endpoint and OpenAPI spec.",
+        "Did not infer CORS from HTTPS; explicitly confirmed `access-control-allow-origin: *` on `/api/droom-van-de-dag`."
+      ],
+      "manual_decision": "KEEP_VERIFIED",
+      "recommendations": [
+        "No README correction required: existing fields (`No`, `Yes`, `Yes`) and URL fragment `#droom-van-de-dag` match live behavior."
+      ],
+      "evidence": [
+        "https://bucketlist.nl/samenwerken?lang=en#droom-van-de-dag",
+        "https://bucketlist.nl/brand/droom-van-de-dag.openapi.json",
+        "https://bucketlist.nl/api/droom-van-de-dag?scope=nederland&lang=en"
+      ],
+      "errors": [],
+      "live_probes": []
+    },
+    {
+      "line_number": 1175,
+      "api_name": "chucknorris.io",
+      "validation_status": "PASS",
+      "before_metadata": {
+        "line_number": 1175,
+        "api_name": "chucknorris.io",
+        "url": "https://api.chucknorris.io",
+        "description": "JSON API for hand curated Chuck Norris jokes",
+        "auth": "No",
+        "https": "Yes",
+        "cors": "Unknown"
+      },
+      "after_metadata": {
+        "line_number": 1175,
+        "api_name": "chucknorris.io",
+        "url": "https://api.chucknorris.io",
+        "description": "JSON API for hand curated Chuck Norris jokes",
+        "auth": "No",
+        "https": "Yes",
+        "cors": "Yes",
+        "changed_fields": [
+          "cors"
+        ]
+      },
+      "observed_facts": {
+        "url_fragment_preserved": false,
+        "url_query_preserved": false,
+        "description_length": 44,
+        "documentation_status": "AVAILABLE_HTTP_200",
+        "maintenance_status": "ACTIVE (JSON API responds 200 OK via Heroku/Cloudflare)",
+        "documented_restrictions": [
+          "Unauthenticated public JSON endpoints; read-only joke retrieval."
+        ],
+        "verification_notes": [
+          "Documentation/root page `https://api.chucknorris.io` returned HTTP 200 HTML (`Chuck Norris Jokes Api`).",
+          "JSON endpoint `https://api.chucknorris.io/jokes/random` tested with `Origin: https://example.com` returned HTTP 200 JSON and `access-control-allow-origin: *`."
+        ]
+      },
+      "assumptions_avoided": [
+        "Did not infer CORS support from HTTPS availability or the HTML landing page.",
+        "Verified actual CORS response header (`access-control-allow-origin: *`) directly on the `/jokes/random` JSON endpoint."
+      ],
+      "manual_decision": "RECOMMEND_CORS_UPDATE",
+      "recommendations": [
+        "Line 1175: Optional evidence-backed correction: update `CORS` column from `Unknown` to `Yes` backed by `access-control-allow-origin: *`.",
+        "Keep `Auth=No`, `HTTPS=Yes`, description, and URL unchanged."
+      ],
+      "evidence": [
+        "https://api.chucknorris.io",
+        "https://api.chucknorris.io/jokes/random"
+      ],
+      "errors": [],
+      "live_probes": []
+    }
+  ]
+}
