@@ -1,0 +1,66 @@
+{
+  "task_id": "R02-T048",
+  "category": "Authentication & Authorization",
+  "fixtures": {
+    "01_valid_auth_entries.md": {
+      "passed_count": 3,
+      "failed_count": 0,
+      "unverified_count": 0,
+      "line_numbers": [4, 5, 6]
+    },
+    "02_auth_mismatch_free_claim.md": {
+      "passed_count": 0,
+      "failed_count": 3,
+      "unverified_count": 0,
+      "expected_error_substrings": [
+        "unauthenticated ('No')",
+        "unrestricted free API usage",
+        "Auth mismatch"
+      ]
+    },
+    "03_unverified_resource_offline.md": {
+      "passed_count": 0,
+      "failed_count": 1,
+      "unverified_count": 1,
+      "notes": "UnlistedAuthProvider marked UNVERIFIED (not free/broken); AssumedFreeService rejected because Auth=No cannot be assumed without citation."
+    },
+    "04_auth_vs_authz_conflation.md": {
+      "passed_count": 1,
+      "failed_count": 2,
+      "unverified_count": 0,
+      "expected_error_substrings": [
+        "Authorization conflation"
+      ]
+    },
+    "05_https_scheme_and_cors_mismatch.md": {
+      "passed_count": 0,
+      "failed_count": 3,
+      "unverified_count": 0,
+      "expected_error_substrings": [
+        "HTTPS mismatch",
+        "Invalid CORS value"
+      ]
+    },
+    "06_malformed_table_row.md": {
+      "passed_count": 1,
+      "failed_count": 3,
+      "unverified_count": 0,
+      "notes": "Detects 3-column malformed row on line 5, unlinked API column on line 6, and missing MojoAuth/GetOTP targets."
+    },
+    "07_description_policy_violation.md": {
+      "passed_count": 1,
+      "failed_count": 2,
+      "unverified_count": 0,
+      "expected_error_substrings": [
+        "exceeds 100 characters",
+        "must not end with a period"
+      ]
+    },
+    "08_missing_target_entry.md": {
+      "passed_count": 2,
+      "failed_count": 1,
+      "unverified_count": 0,
+      "missing_targets": ["MojoAuth"]
+    }
+  }
+}

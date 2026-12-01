@@ -1,0 +1,15 @@
+test_01_valid_auth_entries (__main__.R02T048SelfTest) ... ok
+test_02_auth_mismatch_and_free_usage_claim (__main__.R02T048SelfTest) ... ok
+test_03_unverified_resource_offline (__main__.R02T048SelfTest) ... ok
+test_04_auth_vs_authorization_conflation (__main__.R02T048SelfTest) ... ok
+test_05_https_and_cors_mismatch (__main__.R02T048SelfTest) ... ok
+test_06_malformed_table_row (__main__.R02T048SelfTest) ... ok
+test_07_description_policy_violation (__main__.R02T048SelfTest) ... ok
+test_08_missing_target_entry (__main__.R02T048SelfTest) ... ok
+test_09_probe_fallback_marks_unverified_never_broken (__main__.R02T048SelfTest) ... ok
+test_10_live_report_unverified_propagation (__main__.R02T048SelfTest) ... ok
+
+----------------------------------------------------------------------
+Ran 10 tests in 0.001s
+
+OK

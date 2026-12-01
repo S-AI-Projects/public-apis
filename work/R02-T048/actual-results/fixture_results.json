@@ -1,0 +1,268 @@
+{
+  "01_valid_auth_entries.md": {
+    "passed_count": 3,
+    "failed_count": 0,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 6,
+        "api_name": "MojoAuth",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      }
+    ]
+  },
+  "02_auth_mismatch_free_claim.md": {
+    "passed_count": 0,
+    "failed_count": 3,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 4: Auth mismatch for Auth0: found 'No', expected `apiKey` per https://auth0.com.",
+          "Line 4: Incorrectly marks Auth0 as unauthenticated ('No') despite documented credential requirement (API key / Client credentials / OAuth 2.0 Bearer Token)."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 5: Description falsely equates signup/free tier with unrestricted free API usage; cite explicit limits/MAU caps/pay-per-use rates instead."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "MojoAuth",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 6: Auth mismatch for MojoAuth: found '`OAuth`', expected `apiKey` per https://mojoauth.com."
+        ]
+      }
+    ]
+  },
+  "03_unverified_resource_offline.md": {
+    "passed_count": 0,
+    "failed_count": 1,
+    "unverified_count": 1,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "UnlistedAuthProvider",
+        "validation_status": "UNVERIFIED",
+        "verification_status": "UNVERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "AssumedFreeService",
+        "validation_status": "FAIL",
+        "verification_status": "UNVERIFIED",
+        "errors": [
+          "Line 5: Unverified resource 'AssumedFreeService' claims Auth='No'; cannot assume no authentication without official citation."
+        ]
+      }
+    ]
+  },
+  "04_auth_vs_authz_conflation.md": {
+    "passed_count": 1,
+    "failed_count": 2,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 5: Authorization conflation: GetOTP verifies OTPs via X-OTP-Key and does not provide end-user RBAC roles/OAuth scopes."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "MojoAuth",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 6: Authorization conflation: MojoAuth provides passwordless user authentication and JWTs; role authorization is enforced by the host application."
+        ]
+      }
+    ]
+  },
+  "05_https_scheme_and_cors_mismatch.md": {
+    "passed_count": 0,
+    "failed_count": 3,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 4: HTTPS is 'No' but URL uses 'https://'.",
+          "Line 4: HTTPS mismatch for Auth0: found 'No', expected 'Yes'."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 5: HTTPS is 'Yes' but URL uses 'http://'.",
+          "Line 5: Invalid CORS value 'Maybe'; expected Yes, No, or Unknown."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "MojoAuth",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 6: HTTPS is 'No' but URL uses 'https://'.",
+          "Line 6: Invalid CORS value 'Invalid'; expected Yes, No, or Unknown.",
+          "Line 6: HTTPS mismatch for MojoAuth: found 'No', expected 'Yes'."
+        ]
+      }
+    ]
+  },
+  "06_malformed_table_row.md": {
+    "passed_count": 1,
+    "failed_count": 3,
+    "unverified_count": 0,
+    "missing_targets": [
+      "GetOTP",
+      "MojoAuth"
+    ],
+    "section_errors": [
+      "Line 1: Missing assigned target entries in 'Authentication & Authorization': ['GetOTP', 'MojoAuth']."
+    ],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "<malformed-row>",
+        "validation_status": "FAIL",
+        "verification_status": "UNVERIFIED",
+        "errors": [
+          "Line 5: Malformed table row has 3 columns (expected 5 or 6)."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "GetOTP https://otp.dev/en/docs/",
+        "validation_status": "FAIL",
+        "verification_status": "UNVERIFIED",
+        "errors": [
+          "Line 6: API column 'GetOTP https://otp.dev/en/docs/' is not valid Markdown link syntax [Title](URL)."
+        ]
+      }
+    ]
+  },
+  "07_description_policy_violation.md": {
+    "passed_count": 1,
+    "failed_count": 2,
+    "unverified_count": 0,
+    "missing_targets": [],
+    "section_errors": [],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 4: Description length 124 exceeds 100 characters."
+        ]
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "FAIL",
+        "verification_status": "VERIFIED",
+        "errors": [
+          "Line 5: Description must not end with a period per CONTRIBUTING.md."
+        ]
+      },
+      {
+        "line_number": 6,
+        "api_name": "MojoAuth",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      }
+    ]
+  },
+  "08_missing_target_entry.md": {
+    "passed_count": 2,
+    "failed_count": 1,
+    "unverified_count": 0,
+    "missing_targets": [
+      "MojoAuth"
+    ],
+    "section_errors": [
+      "Line 1: Missing assigned target entries in 'Authentication & Authorization': ['MojoAuth']."
+    ],
+    "entries": [
+      {
+        "line_number": 4,
+        "api_name": "Auth0",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      },
+      {
+        "line_number": 5,
+        "api_name": "GetOTP",
+        "validation_status": "PASS",
+        "verification_status": "VERIFIED",
+        "errors": []
+      }
+    ]
+  }
+}
